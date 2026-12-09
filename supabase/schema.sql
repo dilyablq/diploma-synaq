@@ -26,6 +26,14 @@ create table if not exists public.events (
 create index if not exists projects_user_idx on public.projects (user_id, updated_at desc);
 create index if not exists events_project_idx on public.events (project_id, created_at);
 
+-- Доступ к таблицам для вошедших пользователей. В новых проектах Supabase таблицы,
+-- созданные через SQL, не открываются автоматически, без этого будет ошибка
+-- «permission denied for table projects». Что именно можно читать и менять, решают
+-- правила Row Level Security ниже.
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.projects, public.events to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+
 alter table public.projects enable row level security;
 alter table public.events enable row level security;
 
