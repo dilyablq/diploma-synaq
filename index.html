@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synaq</title>
+<meta name="description" content="Synaq — система разработки стартапов и проверки бизнес-моделей на основе объяснимого ИИ. Қазақша · Русский · English">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e3a5f'/%3E%3Crect x='13' y='13' width='6' height='6' rx='1' fill='%23e3a33b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="bname">Synaq</span></a>
+    <nav class="nav-links">
+      <a href="#how" data-i18n="nav.how"></a>
+      <a href="#principles" data-i18n="nav.principles"></a>
+      <a href="#research" data-i18n="nav.research"></a>
+    </nav>
+    <div class="nav-right">
+      <div class="langs" id="langs"></div>
+      <a class="btn btn-ghost btn-sm" href="app.html#/login" data-i18n="nav.login"></a>
+      <a class="btn btn-primary btn-sm" href="app.html#/signup" data-i18n="nav.start"></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="kicker" data-i18n="hero.kicker"></span>
+        <h1 data-i18n="hero.title"></h1>
+        <p class="lead" data-i18n="hero.sub"></p>
+        <div class="cta">
+          <a class="btn btn-primary btn-lg" href="app.html#/signup" data-i18n="hero.cta"></a>
+          <a class="btn btn-ghost btn-lg" href="#how" data-i18n="hero.cta2"></a>
+        </div>
+        <p class="note" data-i18n="hero.note"></p>
+      </div>
+      <div class="demo" aria-hidden="true">
+        <span class="kicker" data-i18n="demo.canvas"></span>
+        <div class="mini"><div class="kp"></div><div class="ka"></div><div class="kr"></div><div class="vp"></div><div class="cr"></div><div class="ch"></div><div class="cs"></div><div class="co"></div><div class="rs"></div></div>
+        <div class="hcard">
+          <div class="tags"><span class="chip id">H2</span><span class="chip" data-i18n="demo.h"></span><span class="chip hi"><span class="dot"></span><span data-i18n="demo.risk"></span></span></div>
+          <p><b data-i18n="demo.stmt"></b></p>
+          <p class="muted" data-i18n="demo.why"></p>
+          <div class="quote"><span data-i18n="demo.quote"></span> <span class="ok">✓</span></div>
+          <p class="small muted" style="margin:8px 0 0"><span class="votes"><i class="high"></i><i class="high"></i><i class="high"></i></span> <span data-i18n="demo.conf"></span></p>
+        </div>
+        <div class="float"><b>38</b><span data-i18n="tab.index"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <span class="kicker" data-i18n="how.kicker"></span>
+      <h2 data-i18n="how.title"></h2>
+      <div class="steps5">
+        <div><h3 data-i18n="how.1.t"></h3><p data-i18n="how.1.d"></p></div>
+        <div><h3 data-i18n="how.2.t"></h3><p data-i18n="how.2.d"></p></div>
+        <div><h3 data-i18n="how.3.t"></h3><p data-i18n="how.3.d"></p></div>
+        <div><h3 data-i18n="how.4.t"></h3><p data-i18n="how.4.d"></p></div>
+        <div><h3 data-i18n="how.5.t"></h3><p data-i18n="how.5.d"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="principles">
+    <div class="wrap">
+      <span class="kicker" data-i18n="pr.kicker"></span>
+      <h2 data-i18n="pr.title"></h2>
+      <div class="grid4">
+        <div><h3 data-i18n="pr.1.t"></h3><p data-i18n="pr.1.d"></p></div>
+        <div><h3 data-i18n="pr.2.t"></h3><p data-i18n="pr.2.d"></p></div>
+        <div><h3 data-i18n="pr.3.t"></h3><p data-i18n="pr.3.d"></p></div>
+        <div><h3 data-i18n="pr.4.t"></h3><p data-i18n="pr.4.d"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="research">
+    <div class="wrap research-box">
+      <div>
+        <span class="kicker" data-i18n="rs.kicker"></span>
+        <h2 data-i18n="rs.title"></h2>
+        <p class="muted" data-i18n="rs.d"></p>
+        <a class="btn btn-primary" href="app.html#/signup" data-i18n="hero.cta"></a>
+      </div>
+      <div class="note-box" data-i18n="rs.limit"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div data-i18n="foot.text"></div>
+    <div data-i18n="foot.privacy"></div>
+  </div>
+</footer>
+
+<script type="module">
+  import { applyI18n, langSwitch, t } from "./assets/i18n.js";
+  const render = () => { applyI18n(); document.title = t("meta.title"); };
+  langSwitch(document.getElementById("langs"), render);
+  render();
+</script>
+</body>
+</html>
